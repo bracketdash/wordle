@@ -1,38 +1,16 @@
-html,
-body {
-  background-color: #fff;
-  font-family: "Helvetica", "Arial", "Verdana", sans-serif;
-  margin: 0;
-  padding: 0;
-}
-
-.app-container {
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.header {
-  background-color: #369;
-  padding: 10px 0;
-}
-
-.header > h1 {
-  color: #fff;
-  font-size: 24px;
-  font-weight: 400;
-  margin: 0;
-  text-align: center;
-}
+/* Wordle Helper: only what's particular to this app.
+   The frame and colours come from hatchlings.css. */
 
 .container {
-  margin: 0 auto;
-  padding: 16px 0;
   text-align: center;
-  width: 352px;
 }
 
 .row {
-  margin-top: 16px;
+  margin-top: var(--hl-space-4);
+}
+
+.row:first-child {
+  margin-top: 0;
 }
 
 .word,
@@ -42,176 +20,196 @@ body {
 .ai-suggestion {
   display: flex;
   flex-direction: row;
+  justify-content: center;
 }
 
+.word,
+.controls {
+  gap: 8px;
+}
+
+/* A guess: five letter tiles, filled in the colour the game gave each one. */
 .word > input {
-  border-color: #787c7e;
-  border-style: solid;
-  border-width: 6px;
-  color: #787c7e;
-  font-size: 36px;
-  font-weight: bold;
-  height: 36px;
-  line-height: 36px;
-  padding: 8px 0;
+  background: var(--hl-muted);
+  border: 2px solid var(--hl-muted);
+  border-radius: var(--hl-radius-sm);
+  box-shadow: none;
+  caret-color: transparent;
+  color: var(--hl-surface);
+  font-size: 30px;
+  font-weight: 700;
+  height: 60px;
+  min-height: 0;
+  padding: 0;
   text-align: center;
   text-transform: uppercase;
-  width: 52px;
-}
-
-.word > input:not(:last-child),
-.column:not(:last-child),
-.button:not(:last-child) {
-  margin-right: 8px;
+  transition: background-color var(--hl-ease), border-color var(--hl-ease);
+  width: 60px;
 }
 
 .word > input.green {
-  border-color: #538d4e;
-  color: #538d4e;
+  background: var(--hl-success);
+  border-color: var(--hl-success);
+  color: var(--hl-on-color);
 }
 
 .word > input.yellow {
-  border-color: #b59f3b;
-  color: #b59f3b;
+  background: var(--hl-warning);
+  border-color: var(--hl-warning);
+  color: var(--hl-on-color);
 }
 
-.word > input:placeholder-shown,
-.ai > .word > input:placeholder-shown {
-  border-color: #ddd;
+/* Not typed yet. */
+.word > input:placeholder-shown {
+  background: var(--hl-surface);
+  border-color: var(--hl-line);
 }
 
 .word > input::placeholder {
-  color: #ddd;
+  color: var(--hl-line-strong);
+  font-weight: 400;
 }
 
+.word > input:focus,
 .word > input:focus-visible {
+  background: var(--hl-surface);
+  border-color: var(--hl-accent);
+  box-shadow: var(--hl-ring);
+  color: var(--hl-ink);
   outline: none;
 }
 
-.word:not(.ai) > input:focus-visible {
-  border-bottom-color: #333;
-  border-left-color: #ddd;
-  border-right-color: #ddd;
-  border-top-color: #ddd;
-  color: #333;
-  outline: none;
-}
-
+/* Under each tile: tap the colour the game showed. */
 .controls {
-  margin-top: 2px;
+  margin-top: 6px;
+}
+
+.column {
+  gap: 3px;
+  width: 60px;
 }
 
 .column > div {
+  border-radius: 4px;
   cursor: pointer;
-  height: 20px;
-  width: 20px;
+  flex: 1;
+  height: 18px;
+  transition: filter var(--hl-ease);
 }
 
-.column > div:not(:last-child) {
-  margin-right: 2px;
+.column > div:hover {
+  filter: brightness(1.12);
 }
 
-.column > div.green,
-.minus-plus > .button.plus {
-  background-color: #538d4e;
-}
-
-.column > div.green:hover,
-.minus-plus > .button.plus:hover {
-  background-color: #695;
+.column > div.green {
+  background: var(--hl-success);
 }
 
 .column > div.yellow {
-  background-color: #b59f3b;
-}
-
-.column > div.yellow:hover {
-  background-color: #ca4;
+  background: var(--hl-warning);
 }
 
 .column > div.gray {
-  background-color: #787c7e;
+  background: var(--hl-muted);
 }
 
-.column > div.gray:hover {
-  background-color: #888;
-}
-
+/* Add or remove a guess. */
 .minus-plus {
-  justify-content: center;
-  margin-top: 20px;
+  gap: var(--hl-space-2);
+  margin-top: var(--hl-space-5);
 }
 
 .minus-plus > .button {
-  background: #555;
-  color: #fff;
+  align-items: center;
+  background: var(--hl-surface);
+  border: 1px solid var(--hl-line-strong);
+  border-radius: var(--hl-radius);
+  box-shadow: var(--hl-shadow-sm);
   cursor: pointer;
-  font-size: 24px;
-  font-weight: bold;
-  height: 32px;
-  line-height: 30px;
-  text-align: center;
-  width: 32px;
+  display: flex;
+  font-size: 22px;
+  font-weight: 600;
+  height: 34px;
+  justify-content: center;
+  line-height: 1;
+  user-select: none;
+  width: 34px;
+}
+
+.minus-plus > .button:hover {
+  background: var(--hl-surface-2);
+}
+
+.minus-plus > .button.plus {
+  color: var(--hl-success);
 }
 
 .minus-plus > .button.minus {
-  background-color: #800;
+  color: var(--hl-danger);
 }
 
-.minus-plus > .button.minus:hover {
-  background-color: #911;
-}
-
-.minus-plus > .button.disabled {
-  background-color: #aaa;
+.minus-plus > .button.disabled,
+.minus-plus > .button.disabled:hover {
+  background: var(--hl-surface);
+  box-shadow: none;
+  color: var(--hl-faint);
   cursor: default;
+  opacity: 0.6;
 }
 
+/* The suggestion. */
 .ai-suggestion {
-  border-bottom: 1px solid #ccc;
-  margin-top: 32px;
-  padding-bottom: 6px;
-  padding-left: 6px;
+  align-items: center;
+  border-top: 1px solid var(--hl-line);
+  justify-content: space-between;
+  margin-top: var(--hl-space-6);
+  padding-top: var(--hl-space-4);
 }
 
 .ai-suggestion > h2 {
-  color: #666;
-  flex-grow: 1;
-  font-size: 16px;
-  font-style: italic;
-  font-weight: normal;
-  line-height: 26px;
+  color: var(--hl-muted);
+  font-size: var(--hl-text-xs);
+  font-weight: var(--hl-weight-bold);
+  letter-spacing: 0.06em;
   margin: 0;
-  text-align: left;
+  text-transform: uppercase;
 }
 
 .button.copy {
-  color: #fff;
-  font-size: 12px;
-  font-weight: normal;
-  height: 26px;
-  line-height: 26px;
-  padding: 0 12px;
-}
-
-.button.copy:not(.disabled) {
-  background-color: #369;
+  align-items: center;
+  background: var(--hl-surface);
+  border: 1px solid var(--hl-line-strong);
+  border-radius: calc(var(--hl-radius) - 2px);
+  box-shadow: var(--hl-shadow-sm);
+  color: var(--hl-text);
   cursor: pointer;
+  display: flex;
+  font-size: var(--hl-text-sm);
+  font-weight: var(--hl-weight-medium);
+  height: 28px;
+  padding: 0 10px;
+  user-select: none;
 }
 
 .button.copy:not(.disabled):hover {
-  background-color: #47a;
+  background: var(--hl-surface-2);
 }
 
 .button.copy.disabled,
 .button.copy.disabled:hover {
-  background-color: #aaa;
+  box-shadow: none;
+  color: var(--hl-faint);
   cursor: default;
+  opacity: 0.6;
 }
 
-.ai > .word > input {
-  border-color: #369;
-  color: #369;
+.ai > .word > input,
+.ai > .word > input:placeholder-shown {
+  background: var(--hl-accent-soft);
+  border-color: var(--hl-accent-line);
+  color: var(--hl-accent-ink);
+  opacity: 1;
+  -webkit-text-fill-color: var(--hl-accent-ink);
   user-select: none;
 }
 
@@ -220,10 +218,10 @@ body {
 }
 
 .message {
-  color: #888;
-  font-size: 14px;
-  font-style: italic;
-  padding: 12px 32px 0;
+  color: var(--hl-muted);
+  font-size: var(--hl-text-sm);
+  line-height: 1.45;
+  padding: var(--hl-space-3) var(--hl-space-4) 0;
 }
 
 .message.hidden {
