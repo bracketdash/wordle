@@ -35,54 +35,35 @@ function decompress(compressed) {
 }
 
 const words = decompress(compressed);
-console.log(words.length);
 
-function filteredByInputs({ gray, green, notheres, somewheres }) {
-  const disallows = {};
-  Array.from(Array(5).keys()).forEach((osition) => {
-    disallows[`p${osition}`] = gray;
-  });
-  if (notheres.length) {
-    notheres.forEach((entry) => {
-      const letter = entry[0];
-      entry[1].forEach((osition) => {
-        disallows[`p${osition}`] += letter;
-      });
-    });
+// The colours Wordle shows for `guess` when the answer is `answer`. Greens are
+// marked first; each other letter turns yellow only while the answer still has
+// an unclaimed copy of it, so repeated letters come out the way the game does them.
+function feedback(guess, answer) {
+  const colors = new Array(5).fill("gray");
+  const unclaimed = {};
+  for (let i = 0; i < 5; i++) {
+    if (guess[i] === answer[i]) {
+      colors[i] = "green";
+    } else {
+      unclaimed[answer[i]] = (unclaimed[answer[i]] || 0) + 1;
+    }
   }
-  const pattern = new RegExp(
-    green
-      .split("")
-      .map((char, osition) => {
-        if (char === ".") {
-          return `[^${disallows[`p${osition}`]
-            .split("")
-            .filter((value, index, self) => self.indexOf(value) === index)
-            .join("")}]`;
-        } else {
-          return char;
-        }
-      })
-      .join("")
+  for (let i = 0; i < 5; i++) {
+    if (colors[i] !== "green" && unclaimed[guess[i]] > 0) {
+      colors[i] = "yellow";
+      unclaimed[guess[i]]--;
+    }
+  }
+  return colors;
+}
+
+// A word could still be the answer if every guess so far would have got
+// exactly the colours the game gave it.
+function fitsHistory(word, history) {
+  return history.every(([guess, colors]) =>
+    feedback(guess, word).every((color, i) => color === colors[i])
   );
-  const filtered = words.filter((word) => pattern.test(word));
-  if (!somewheres.length) {
-    return filtered;
-  } else {
-    return filtered.filter((word) =>
-      somewheres.every((letter) => {
-        if (!word.includes(letter)) {
-          return false;
-        }
-        const lp = new RegExp(letter, "g");
-        const go = (green.match(lp) || []).length;
-        if (word.match(lp).length - go === 0) {
-          return false;
-        }
-        return true;
-      })
-    );
-  }
 }
 
 function getEmptySlots(green) {
@@ -133,48 +114,26 @@ function filteredByCommonLetter(wordset, posFreqs, pos) {
     : filteredByCommonLetter(wordset, posFreqs, pos);
 }
 
-function getInputFromHistory(history) {
-  const notheresObj = {};
-  const somewheres = [];
-  let gray = [];
-  let green = ".....".split("");
-  history.forEach((slice) => {
-    slice[1].forEach((color, index) => {
-      const letter = slice[0][index];
+// The letters already pinned in place, with "." for each open spot.
+function greensFromHistory(history) {
+  const green = ".....".split("");
+  history.forEach(([guess, colors]) => {
+    colors.forEach((color, i) => {
       if (color === "green") {
-        green[index] = letter;
-        const letterInSomewheres = somewheres.indexOf(letter);
-        if (letterInSomewheres > -1) {
-          somewheres.splice(letterInSomewheres, 1);
-        }
-      } else if (color === "gray") {
-        if (!gray.includes(letter)) {
-          gray.push(letter);
-        }
-      } else {
-        if (notheresObj[letter]) {
-          if (!notheresObj[letter].includes(index)) {
-            notheresObj[letter].push(index);
-          }
-        } else {
-          notheresObj[letter] = [index];
-        }
-        if (!somewheres.includes(letter)) {
-          somewheres.push(letter);
-        }
+        green[i] = guess[i];
       }
     });
   });
-  gray = gray.filter((g) => !somewheres.includes(g));
-  const notheres = Object.keys(notheresObj).map((l) => [l, notheresObj[l]]);
-  return { gray: gray.join(""), green: green.join(""), notheres, somewheres };
+  return green.join("");
 }
 
 function nextBestGuess(history) {
-  const input = getInputFromHistory(history);
-  let results = filteredByInputs(input);
+  let results = words.filter((word) => fitsHistory(word, history));
+  if (!results.length) {
+    return false;
+  }
   const freqs = getFrequencyDist(results);
-  const emptySlots = getEmptySlots(input.green);
+  const emptySlots = getEmptySlots(greensFromHistory(history));
   emptySlots.sort((a, b) => {
     const aa = freqs[`p${a}`][0][1];
     const bb = freqs[`p${b}`][0][1];
@@ -184,4 +143,8 @@ function nextBestGuess(history) {
     results = filteredByCommonLetter(results, freqs[`p${osition}`], osition);
   });
   return results[0];
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { feedback, fitsHistory, nextBestGuess, words };
 }

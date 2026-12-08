@@ -9,7 +9,7 @@
   margin-top: var(--hl-space-4);
 }
 
-.row:first-child {
+.hl-lead + .row {
   margin-top: 0;
 }
 
@@ -127,13 +127,24 @@
   box-shadow: var(--hl-shadow-sm);
   cursor: pointer;
   display: flex;
-  font-size: 22px;
-  font-weight: 600;
+  color: var(--hl-text);
   height: 34px;
   justify-content: center;
-  line-height: 1;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
   user-select: none;
   width: 34px;
+}
+
+/* Drawn rather than typed, so the − and + sit dead centre. */
+.minus-plus > .button svg {
+  fill: none;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2.2;
+  width: 16px;
 }
 
 .minus-plus > .button:hover {
@@ -187,6 +198,7 @@
   font-size: var(--hl-text-sm);
   font-weight: var(--hl-weight-medium);
   height: 28px;
+  min-height: 0;
   padding: 0 10px;
   user-select: none;
 }

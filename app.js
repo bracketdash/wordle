@@ -51,6 +51,7 @@ function resetAISuggestion() {
     input.value = "";
   });
   buttonCopy.classList.add("disabled");
+  buttonCopy.setAttribute("aria-disabled", "true");
   switchToMessage("incomplete");
 }
 
@@ -59,6 +60,7 @@ function showAISuggestion(suggestion) {
     input.value = suggestion[index];
   });
   buttonCopy.classList.remove("disabled");
+  buttonCopy.removeAttribute("aria-disabled");
   switchToMessage(false);
 }
 
@@ -149,6 +151,7 @@ function handleClickMinus() {
   if (getNumRows() === 1) {
     buttonMinus.classList.remove("minus");
     buttonMinus.classList.add("disabled");
+    buttonMinus.setAttribute("aria-disabled", "true");
   }
   checkBoard();
   getLastRow().querySelector("input:last-child").focus();
@@ -168,6 +171,7 @@ function handleClickPlus() {
   resetAISuggestion();
   if (getNumRows() > 1) {
     buttonMinus.classList.remove("disabled");
+    buttonMinus.removeAttribute("aria-disabled");
     buttonMinus.classList.add("minus");
   }
   getLastRow().querySelector("input").focus();

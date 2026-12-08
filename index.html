@@ -17,6 +17,7 @@
         <h1>Wordle Helper</h1>
       </div>
       <div class="container">
+        <p class="hl-lead">Type each guess, then tap the colour the game gave each letter.</p>
         <div class="row">
           <div class="word">
             <input type="text" placeholder="?" />
@@ -54,18 +55,16 @@
           </div>
         </div>
         <div class="minus-plus">
-          <div
-            id="btn-minus"
-            class="button disabled"
-            title="Remove the last row"
-          >
-            -
-          </div>
-          <div id="btn-plus" class="button plus" title="Add a new row">+</div>
+          <button id="btn-minus" class="button disabled" type="button" aria-disabled="true" title="Remove the last row" aria-label="Remove the last row">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
+          </button>
+          <button id="btn-plus" class="button plus" type="button" title="Add a new row" aria-label="Add a new row">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" /></svg>
+          </button>
         </div>
         <div class="ai-suggestion">
           <h2>AI Suggestion</h2>
-          <div id="btn-copy" class="button copy">Copy to above</div>
+          <button id="btn-copy" class="button copy" type="button">Copy to above</button>
         </div>
         <div class="row ai">
           <div class="word">
