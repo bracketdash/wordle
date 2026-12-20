@@ -260,5 +260,4 @@
 /* Larger screens: the suggestion sits beside the guesses, so it needs no rule above it. */
 @media (min-width: 960px) {
   .ps-pane > .ai-suggestion { border-top: 0; padding-top: 0; }
-  .ps-panes > .ps-pane > .ai-suggestion:first-child { margin-top: 0; } /* level with the guesses */
 }
