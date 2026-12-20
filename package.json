@@ -1,0 +1,12 @@
+{
+  "name": "wordle",
+  "private": true,
+  "description": "Type your Wordle guesses and the colors the game gave them to see the best next guess.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.0",
+    "playset-words": "^1.1.0"
+  }
+}

@@ -1,0 +1,264 @@
+/* Wordle Helper: only what's particular to this app.
+   The frame and colors come from Playset (playset.css). */
+
+.ps-container {
+  text-align: center;
+}
+
+.row {
+  margin-top: var(--ps-space-4);
+}
+
+.lead {
+  margin-bottom: var(--ps-space-4);
+}
+
+.row:first-child,
+.lead + .row {
+  margin-top: 0;
+}
+
+.word,
+.controls,
+.column,
+.minus-plus,
+.ai-suggestion {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.word,
+.controls {
+  gap: 8px;
+}
+
+/* A guess: five letter tiles, filled in the color the game gave each one. */
+.word > input {
+  background: var(--ps-muted);
+  border: 2px solid var(--ps-muted);
+  border-radius: var(--ps-radius-sm);
+  box-shadow: none;
+  caret-color: transparent;
+  color: var(--ps-surface);
+  font-size: 30px;
+  font-weight: 700;
+  height: 60px;
+  min-height: 0;
+  padding: 0;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color var(--ps-ease), border-color var(--ps-ease);
+  width: 60px;
+}
+
+.word > input.green {
+  background: var(--ps-success);
+  border-color: var(--ps-success);
+  color: var(--ps-on-color);
+}
+
+.word > input.yellow {
+  background: var(--ps-warning);
+  border-color: var(--ps-warning);
+  color: var(--ps-on-color);
+}
+
+/* Not typed yet. */
+.word > input:placeholder-shown {
+  background: var(--ps-surface);
+  border-color: var(--ps-line);
+}
+
+.word > input::placeholder {
+  color: var(--ps-line-strong);
+  font-weight: 400;
+}
+
+.word > input:focus,
+.word > input:focus-visible {
+  background: var(--ps-surface);
+  border-color: var(--ps-accent);
+  box-shadow: var(--ps-ring);
+  color: var(--ps-ink);
+  outline: none;
+}
+
+/* Under each tile: tap the color the game showed. */
+.controls {
+  margin-top: 6px;
+}
+
+.column {
+  gap: 3px;
+  width: 60px;
+}
+
+.column > button {
+  border-radius: 4px;
+  cursor: pointer;
+  flex: 1;
+  height: 18px;
+  transition: filter var(--ps-ease);
+}
+
+.column > button:hover {
+  filter: brightness(1.12);
+}
+
+.column > button.green {
+  background: var(--ps-success);
+}
+
+.column > button.yellow {
+  background: var(--ps-warning);
+}
+
+.column > button.gray {
+  background: var(--ps-muted);
+}
+
+/* Add or remove a guess, centered, with Clear off to the right. */
+.minus-plus {
+  align-items: center;
+  display: grid;
+  gap: var(--ps-space-2);
+  grid-template-columns: 1fr auto auto 1fr;
+  margin-top: var(--ps-space-5);
+}
+
+.minus-plus > #btn-minus {
+  grid-column: 2;
+}
+
+.minus-plus > .clear {
+  justify-self: end;
+  min-height: 0;
+}
+
+.minus-plus > .button {
+  align-items: center;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line-strong);
+  border-radius: var(--ps-radius);
+  box-shadow: var(--ps-shadow-sm);
+  cursor: pointer;
+  display: flex;
+  color: var(--ps-text);
+  height: 34px;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  user-select: none;
+  width: 34px;
+}
+
+/* Drawn rather than typed, so the − and + sit dead center. */
+.minus-plus > .button svg {
+  fill: none;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2.2;
+  width: 16px;
+}
+
+.minus-plus > .button:hover {
+  background: var(--ps-surface-2);
+}
+
+.minus-plus > .button.plus {
+  color: var(--ps-success);
+}
+
+.minus-plus > .button.minus {
+  color: var(--ps-danger);
+}
+
+.minus-plus > .button.disabled,
+.minus-plus > .button.disabled:hover {
+  background: var(--ps-surface);
+  box-shadow: none;
+  color: var(--ps-faint);
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* The suggestion. */
+.ai-suggestion {
+  align-items: center;
+  border-top: 1px solid var(--ps-line);
+  justify-content: space-between;
+  margin-top: var(--ps-space-6);
+  padding-top: var(--ps-space-4);
+}
+
+.ai-suggestion > h2 {
+  color: var(--ps-muted);
+  font-size: var(--ps-text-xs);
+  font-weight: var(--ps-weight-bold);
+  letter-spacing: 0.06em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.button.copy {
+  align-items: center;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line-strong);
+  border-radius: calc(var(--ps-radius) - 2px);
+  box-shadow: var(--ps-shadow-sm);
+  color: var(--ps-text);
+  cursor: pointer;
+  display: flex;
+  font-size: var(--ps-text-sm);
+  font-weight: var(--ps-weight-medium);
+  height: 28px;
+  min-height: 0;
+  padding: 0 10px;
+  user-select: none;
+}
+
+.button.copy:not(.disabled):hover {
+  background: var(--ps-surface-2);
+}
+
+.button.copy.disabled,
+.button.copy.disabled:hover {
+  box-shadow: none;
+  color: var(--ps-faint);
+  cursor: default;
+  opacity: 0.6;
+}
+
+.ai > .word > input,
+.ai > .word > input:placeholder-shown {
+  background: var(--ps-accent-soft);
+  border-color: var(--ps-accent-line);
+  color: var(--ps-accent-ink);
+  opacity: 1;
+  -webkit-text-fill-color: var(--ps-accent-ink);
+  user-select: none;
+}
+
+.ai > .word > input::selection {
+  background: none;
+}
+
+.message {
+  color: var(--ps-muted);
+  font-size: var(--ps-text-sm);
+  line-height: 1.45;
+  padding: var(--ps-space-3) var(--ps-space-4) 0;
+}
+
+.message.hidden {
+  display: none;
+}
+
+/* Larger screens: the suggestion sits beside the guesses, so it needs no rule above it. */
+@media (min-width: 960px) {
+  .ps-pane > .ai-suggestion { border-top: 0; padding-top: 0; }
+  .ps-panes > .ps-pane > .ai-suggestion:first-child { margin-top: 0; } /* level with the guesses */
+}
