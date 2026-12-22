@@ -10,7 +10,7 @@ Suggests the best next guess in Wordle from the guesses you've made and the colo
 
 Before any guess it suggests CRATE. If no word fits the colors, it says so: a color or letter above is probably off. The guesses and their colors are saved in your browser.
 
-The keyboard moves around the guesses as you'd expect: the arrow keys and Tab move between letters and rows, Enter or → at the end of the last row starts a new one, Backspace and Delete clear letters, and Backspace on an empty last row removes it.
+The keyboard moves around the guesses as you'd expect: the arrow keys and Tab move between letters and rows, Enter or → at the end of the last row starts a new one, Backspace and Delete clear letters, and Backspace on an empty last row removes it. Shift+Tab on the very first letter leaves the guesses.
 
 ## Words
 

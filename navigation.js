@@ -54,17 +54,9 @@ function handleAddRowAndFocus(colIndex) {
 
 function handleAddRowAndSetValue(letter) {
   handleClickPlus();
-  setTimeout(() => {
-    const updatedRows = Array.from(document.querySelectorAll(".row:not(.ai)"));
-    const newRow = updatedRows[updatedRows.length - 1];
-    if (newRow) {
-      const newInputs = Array.from(newRow.querySelectorAll(".word input"));
-      if (newInputs.length > 0) {
-        newInputs[0].value = letter.toUpperCase();
-        newInputs[0].focus();
-      }
-    }
-  }, 10);
+  const input = getLastRow().querySelector(".word input");
+  input.value = letter.toUpperCase();
+  input.focus();
 }
 
 function deleteEmptyRow(focusInfo) {
@@ -94,13 +86,9 @@ function handleAlphabetKey(event, focusInfo) {
   if (!focusInfo.isEmpty && focusInfo.isLastInput && focusInfo.isLastRow) {
     handleAddRowAndSetValue(letter);
   } else if (!focusInfo.isEmpty && !focusInfo.isLastInput) {
+    // Set right away, so checkBoard() below saves and solves with the new letter.
+    focusInfo.inputs[focusInfo.currentIndex + 1].value = letter.toUpperCase();
     moveFocus(focusInfo, 0, focusInfo.currentIndex + 1);
-    setTimeout(() => {
-      const nextInput = focusInfo.inputs[focusInfo.currentIndex + 1];
-      if (nextInput) {
-        nextInput.value = letter.toUpperCase();
-      }
-    }, 0);
   } else {
     input.value = letter.toUpperCase();
     if (!focusInfo.isLastInput) {
@@ -251,8 +239,12 @@ function handleEnter(focusInfo) {
 }
 
 function handleKeydown(event) {
+  // Leave the browser's own shortcuts alone (copy, reload and so on).
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
   const input = event.target;
   const focusInfo = getFocusInfo(input);
+  // Shift+Tab from the very first letter leaves the guesses, so the keyboard is never stuck in them.
+  if (event.key === "Tab" && event.shiftKey && focusInfo.isFirstRow && focusInfo.isFirstInput) return;
   const printableChar = isAlphabetLetter(event.key);
   const controlKeys = [
     "Tab",
