@@ -1,8 +1,8 @@
 // Every five-letter word Wordle accepts as a guess (wordle.js), and how common each one is
 // (its place in AnnaGram's list of most used words), both loaded before this file. Wordle's
 // answers are everyday words, so a common word is a likelier answer than a rare one.
-const words = Playset.words.list("wordle");
-const commonness = Playset.words.ranks("common");
+const words = AnnaGram.list("wordle");
+const commonness = AnnaGram.ranks("common");
 
 // How likely a word is to be the answer: common words most, words that aren't in the list of
 // most used words hardly at all.
@@ -24,7 +24,7 @@ function fitsHistory(word, history) {
 
 // Wordle's own answers (answers.js, loaded before this file): the original game's
 // list, less the few the New York Times took out.
-const answers = new Set(Playset.words.list("answers"));
+const answers = new Set(AnnaGram.list("answers"));
 
 // Words this far down the list of most used words count as everyday ones.
 const EVERYDAY = 10000;

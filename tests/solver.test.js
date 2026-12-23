@@ -8,7 +8,7 @@ const root = path.join(__dirname, "..");
 const Words = require("anna-gram");
 require("../wordle.js");
 require("../answers.js");
-const sandbox = { module: { exports: {} }, Playset: { words: Words, codes: require("playset/utils").codes } };
+const sandbox = { module: { exports: {} }, AnnaGram: Words, Playset: { codes: require("playset/utils").codes } };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, "solver.js"), "utf8"), sandbox);
 const { feedback, fitsHistory, nextBestGuess, words, commonness, answers } = sandbox.module.exports;
