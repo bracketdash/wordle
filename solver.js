@@ -1,15 +1,8 @@
 // Every five-letter word Wordle accepts as a guess (wordle.js), and how common each one is
-// (its place in Playset's list of most used words), both loaded before this file. Wordle's
+// (its place in AnnaGram's list of most used words), both loaded before this file. Wordle's
 // answers are everyday words, so a common word is a likelier answer than a rare one.
 const words = Playset.words.list("wordle");
-const commonness = (() => {
-  const accepted = new Set(words);
-  const rank = new Map();
-  Playset.words.list("common").forEach((word, i) => {
-    if (word.length === 5 && accepted.has(word) && !rank.has(word)) rank.set(word, i);
-  });
-  return rank;
-})();
+const commonness = Playset.words.ranks("common");
 
 // How likely a word is to be the answer: common words most, words that aren't in the list of
 // most used words hardly at all.

@@ -4,8 +4,8 @@ const path = require("path");
 const vm = require("vm");
 
 const root = path.join(__dirname, "..");
-// The page's globals: Playset's words plugin, with the two lists this folder ships, and its codes helper.
-const Words = require("playset-words");
+// The page's globals: AnnaGram, with the two lists this folder ships, and its codes helper.
+const Words = require("anna-gram");
 require("../wordle.js");
 require("../answers.js");
 const sandbox = { module: { exports: {} }, Playset: { words: Words, codes: require("playset/utils").codes } };
