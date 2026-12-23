@@ -35,6 +35,7 @@ const history = [
   ["crane", feedback("crane", "aloft")],
 ];
 check("aloft is in the list", words.includes("aloft"));
+check("no rude word can be suggested", words.length > 12000 && !words.some(Words.isRude));
 check("aloft fits a green-then-yellow A", fitsHistory("aloft", history));
 check("solver still finds a word", typeof nextBestGuess(history) === "string");
 
