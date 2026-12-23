@@ -44,14 +44,14 @@ function pool(fits) {
   return { pool: everyday.length ? everyday : known.length ? known : fits, weight: likelihood };
 }
 
-// The best next guess: of the words worth suggesting, the one whose letters, and letters in
-// their places, are shared by the most of them, weighted by how likely each is. Its colors
-// then tell the most about the rest.
-function nextBestGuess(history) {
+// What's left after some guesses: { words, fits, known }. `words` are the ones worth
+// suggesting, best guess first: the best is the one whose letters, and letters in their
+// places, are shared by the most of them, weighted by how likely each is, so its colors tell
+// the most about the rest. `fits` is how many words of any kind fit, and `known` says whether
+// `words` are Wordle's own answers.
+function wordsLeft(history) {
   const fits = words.filter((word) => fitsHistory(word, history));
-  if (!fits.length) {
-    return false;
-  }
+  if (!fits.length) return { words: [], fits: 0, known: false };
   const { pool: candidates, weight } = pool(fits);
   const inPlace = Array.from({ length: 5 }, () => ({}));
   const anywhere = {};
@@ -60,20 +60,25 @@ function nextBestGuess(history) {
     new Set(word).forEach((letter) => (anywhere[letter] = (anywhere[letter] || 0) + w));
     for (let i = 0; i < 5; i++) inPlace[i][word[i]] = (inPlace[i][word[i]] || 0) + w;
   }
-  let best = candidates[0];
-  let bestScore = -1;
+  const scores = new Map();
   for (const word of candidates) {
     let score = 0;
     new Set(word).forEach((letter) => (score += anywhere[letter]));
     for (let i = 0; i < 5; i++) score += inPlace[i][word[i]];
-    if (score > bestScore) {
-      bestScore = score;
-      best = word;
-    }
+    scores.set(word, score);
   }
-  return best;
+  return {
+    words: candidates.slice().sort((x, y) => scores.get(y) - scores.get(x)),
+    fits: fits.length,
+    known: answers.has(candidates[0]),
+  };
+}
+
+// The best next guess, or false if no word fits.
+function nextBestGuess(history) {
+  return wordsLeft(history).words[0] || false;
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { feedback, fitsHistory, nextBestGuess, words, commonness, answers };
+  module.exports = { feedback, fitsHistory, nextBestGuess, wordsLeft, words, commonness, answers };
 }

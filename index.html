@@ -45,7 +45,7 @@
       </header>
       <div class="ps-container ps-panes">
         <div class="ps-pane">
-          <p class="ps-lead lead">Type each guess, then tap the colors the game gave it.</p>
+          <p class="ps-lead lead">Type each guess, then tap its letters to match the colors the game gave it.</p>
           <div class="row">
             <div class="word">
               <input type="text" placeholder="?" aria-label="Letter 1" />
@@ -54,35 +54,9 @@
               <input type="text" placeholder="?" aria-label="Letter 4" />
               <input type="text" placeholder="?" aria-label="Letter 5" />
             </div>
-            <div class="controls">
-              <div class="column">
-                <button type="button" class="green ps-plain" aria-label="Letter 1: green"></button>
-                <button type="button" class="yellow ps-plain" aria-label="Letter 1: yellow"></button>
-                <button type="button" class="gray ps-plain" aria-label="Letter 1: gray"></button>
-              </div>
-              <div class="column">
-                <button type="button" class="green ps-plain" aria-label="Letter 2: green"></button>
-                <button type="button" class="yellow ps-plain" aria-label="Letter 2: yellow"></button>
-                <button type="button" class="gray ps-plain" aria-label="Letter 2: gray"></button>
-              </div>
-              <div class="column">
-                <button type="button" class="green ps-plain" aria-label="Letter 3: green"></button>
-                <button type="button" class="yellow ps-plain" aria-label="Letter 3: yellow"></button>
-                <button type="button" class="gray ps-plain" aria-label="Letter 3: gray"></button>
-              </div>
-              <div class="column">
-                <button type="button" class="green ps-plain" aria-label="Letter 4: green"></button>
-                <button type="button" class="yellow ps-plain" aria-label="Letter 4: yellow"></button>
-                <button type="button" class="gray ps-plain" aria-label="Letter 4: gray"></button>
-              </div>
-              <div class="column">
-                <button type="button" class="green ps-plain" aria-label="Letter 5: green"></button>
-                <button type="button" class="yellow ps-plain" aria-label="Letter 5: yellow"></button>
-                <button type="button" class="gray ps-plain" aria-label="Letter 5: gray"></button>
-              </div>
-            </div>
           </div>
           <div class="minus-plus">
+            <button id="btn-retype" class="ps-btn--quiet ps-btn--sm retype" type="button">Retype</button>
             <button id="btn-minus" class="button disabled" type="button" aria-disabled="true" title="Remove the last row" aria-label="Remove the last row">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
             </button>
@@ -114,6 +88,12 @@
             <div id="msg-success" class="message hidden">
               Solved! Nice work.
             </div>
+          </div>
+          <div id="left" class="left" hidden>
+            <h2 id="left-count"></h2>
+            <p class="ps-hint" id="left-hint"></p>
+            <div class="left-words" id="left-words"></div>
+            <button type="button" class="ps-btn--link" id="left-more"></button>
           </div>
         </div>
       </div>

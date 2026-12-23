@@ -263,7 +263,9 @@ function handleKeydown(event) {
   ) {
     event.preventDefault();
   }
-  if (printableChar) {
+  if (event.key === " ") {
+    if (input.value) nextColor(input);
+  } else if (printableChar) {
     handleAlphabetKey(event, focusInfo);
   } else if (controlKeys.includes(event.key)) {
     switch (event.key) {

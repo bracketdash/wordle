@@ -11,7 +11,7 @@ require("../answers.js");
 const sandbox = { module: { exports: {} }, AnnaGram: Words, Playset: { codes: require("playset/utils").codes } };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, "solver.js"), "utf8"), sandbox);
-const { feedback, fitsHistory, nextBestGuess, words, commonness, answers } = sandbox.module.exports;
+const { feedback, fitsHistory, nextBestGuess, wordsLeft, words, commonness, answers } = sandbox.module.exports;
 
 const { check, done } = require("./check.js").suite();
 const colors = (s) => s.split("").map((c) => ({ g: "green", y: "yellow", x: "gray" })[c]);
@@ -37,6 +37,14 @@ const history = [
 check("aloft is in the list", words.includes("aloft"));
 check("no rude word can be suggested", words.length > 12000 && !words.some(Words.isRude));
 check("aloft fits a green-then-yellow A", fitsHistory("aloft", history));
+{
+  // The words left are exactly Wordle's answers that would have got these colors, best guess first.
+  const found = wordsLeft(history), all = [...answers].filter((w) => fitsHistory(w, history));
+  check("the words left are every answer that fits", same(found.words.slice().sort(), all.sort()) && found.known);
+  check("the best guess leads them", found.words[0] === nextBestGuess(history));
+  check("how many words of any kind fit", found.fits === words.filter((w) => fitsHistory(w, history)).length && found.fits >= all.length);
+  check("nothing fits impossible colors", wordsLeft([["crane", colors("ggggg")], ["crane", colors("xxxxx")]]).words.length === 0);
+}
 check("solver still finds a word", typeof nextBestGuess(history) === "string");
 
 // Every suggestion fits the history, and playing the suggestions reaches the answer.

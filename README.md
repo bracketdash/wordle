@@ -4,9 +4,9 @@ Suggests the best next guess in Wordle from the guesses you've made and the colo
 
 1. Go here: https://bracketdash.github.io/wordle/
 2. Type your first guess into the five boxes. Each letter moves you on to the next box.
-3. Under each letter, tap the color the game gave it: green, yellow or gray. A letter starts out gray.
-4. **Best next guess** shows the word to try next. **Add to guesses** puts it in a new row, ready for its colors.
-5. **+** adds a row for another guess (keeping the green letters in place), and **−** removes the last one. **Clear** starts a new puzzle.
+3. Tap each letter until it matches the color the game gave it: gray, then yellow, then green. On a keyboard, press the space bar.
+4. **Best next guess** shows the word to try next. **Add to guesses** puts it in a new row, ready for its colors. Under it is how many likely answers still fit, with the best ones to pick from instead.
+5. **+** adds a row for another guess (keeping the green letters in place), and **−** removes the last one. **Retype** empties the last one to type it again. **Clear** starts a new puzzle.
 
 Before any guess it suggests CRATE. If no word fits the colors, it says so: a color or letter above is probably off. The guesses and their colors are saved in your browser.
 

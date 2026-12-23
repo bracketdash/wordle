@@ -9,24 +9,35 @@ const messageIncomplete = document.getElementById("msg-incomplete");
 const messageUnavailable = document.getElementById("msg-unavailable");
 const messageSuccess = document.getElementById("msg-success");
 
-function getAISuggestion() {
-  const history = [];
-  let aiSuggestion = false;
-  document.querySelectorAll(".row:not(.ai)").forEach((row) => {
-    let word = "";
-    const colors = [];
-    row.querySelectorAll("input").forEach((input) => {
-      word += input.value;
-      colors.push(input.className || "gray");
-    });
-    history.push([word.toLowerCase(), colors]);
-  });
-  try {
-    aiSuggestion = nextBestGuess(history);
-  } catch (e) {
-    console.error("Error from solver:", e);
-  }
-  return aiSuggestion;
+const buttonRetype = document.getElementById("btn-retype");
+const left = document.getElementById("left");
+const TOP_WORDS = 12;
+let showAll = false;
+
+/** The guesses for the solver: [word, colors] for each. */
+function getHistory() {
+  return readRows().map(({ letters, colors }) => [
+    letters.join("").toLowerCase(),
+    colors.map((color) => color || "gray"),
+  ]);
+}
+
+/** How many words are left, and the best of them to pick from. */
+function showWordsLeft(found) {
+  left.hidden = !found || !found.words.length;
+  if (left.hidden) return;
+  const n = found.words.length, rare = found.fits - n;
+  const what = found.known ? "likely answer" : "word";
+  document.getElementById("left-count").textContent = n === 1 ? `Only one ${what} fits` : `${n} ${what}s fit`;
+  document.getElementById("left-hint").textContent = [
+    n > 1 ? "Best guesses first. Tap one to add it to your guesses." : "",
+    !found.known ? "None are in the original game's answers, so check the colors." : rare ? `${rare === 1 ? "1 rarer word fits" : `${rare} rarer words fit`} too, but Wordle isn't likely to pick ${rare === 1 ? "it" : "them"}.` : "",
+  ].filter(Boolean).join(" ");
+  const list = showAll ? found.words : found.words.slice(0, TOP_WORDS);
+  document.getElementById("left-words").innerHTML = n === 1 ? "" : list.map((word) => `<button type="button" class="ps-chip">${word.toUpperCase()}</button>`).join("");
+  const more = document.getElementById("left-more");
+  more.hidden = n <= TOP_WORDS;
+  more.textContent = showAll ? "Show fewer" : `Show all ${n}`;
 }
 
 function switchToMessage(whichOne) {
@@ -55,6 +66,7 @@ function resetAISuggestion() {
   buttonCopy.classList.add("disabled");
   buttonCopy.setAttribute("aria-disabled", "true");
   switchToMessage("incomplete");
+  showWordsLeft(null);
 }
 
 function showAISuggestion(suggestion) {
@@ -68,12 +80,14 @@ function showAISuggestion(suggestion) {
 
 function checkBoard() {
   save();
+  nameColors();
   const board = Array.from(document.querySelectorAll(".row:not(.ai) input"))
     .map((input) => input.value || "?")
     .join("");
   if (board.includes("?")) {
     if (board === "?????") {
       showAISuggestion("crate");
+      showWordsLeft(null);
     } else {
       resetAISuggestion();
     }
@@ -88,28 +102,42 @@ function checkBoard() {
     switchToMessage("success");
     return;
   }
-  const suggestion = getAISuggestion();
-  if (suggestion) {
-    showAISuggestion(suggestion);
+  const found = wordsLeft(getHistory());
+  if (found.words.length) {
+    showAISuggestion(found.words[0]);
+    showWordsLeft(found);
   } else {
     resetAISuggestion();
     switchToMessage("unavailable");
   }
 }
 
-function handleClickColor() {
-  const row = this.closest(".row");
-  const column = this.parentElement;
-  const columns = Array.from(row.querySelectorAll(".controls .column"));
-  const columnIndex = columns.indexOf(column);
-  const wordInputs = row.querySelectorAll(".word input");
-  if (wordInputs[columnIndex]) {
-    wordInputs[columnIndex].classList.remove("green", "yellow");
-    if (this.classList[0] === "green" || this.classList[0] === "yellow") {
-      wordInputs[columnIndex].classList.add(this.classList[0]);
-    }
-    checkBoard();
-  }
+const NEXT_COLOR = { "": "yellow", yellow: "green", green: "" };
+
+/** Tap a letter for its next color: gray, yellow, green and around again. */
+function nextColor(input) {
+  input.className = NEXT_COLOR[input.className] ?? "";
+  showAll = false;
+  checkBoard();
+}
+
+/** Say each letter's color to screen readers too. */
+function nameColors() {
+  document.querySelectorAll(".row:not(.ai)").forEach((row, r) => {
+    row.querySelectorAll("input").forEach((input, i) => {
+      input.setAttribute("aria-label", `Guess ${r + 1}, letter ${i + 1}${input.value ? `, ${input.className || "gray"}` : ""}`);
+    });
+  });
+}
+
+// A tap on a letter changes its color and leaves the focus alone, so a phone's keyboard
+// doesn't pop up. A tap on an empty box goes there to type.
+function handlePointer(event) {
+  if (event.target.value) event.preventDefault();
+}
+
+function handleClickLetter(event) {
+  if (event.target.value) nextColor(event.target);
 }
 
 function getNumRows() {
@@ -133,28 +161,11 @@ function handleInput(event) {
 }
 
 function addRowListeners() {
-  const row = getLastRow();
-  row.querySelectorAll("input").forEach((input) => {
+  getLastRow().querySelectorAll("input").forEach((input) => {
     input.addEventListener("keydown", handleKeydown);
     input.addEventListener("input", handleInput);
-  });
-  row.querySelectorAll(".column").forEach((column) => {
-    column.querySelectorAll("button").forEach((color) => {
-      color.addEventListener("click", handleClickColor);
-    });
-  });
-}
-
-function removeRowListeners() {
-  const row = getLastRow();
-  row.querySelectorAll("input").forEach((input) => {
-    input.removeEventListener("keydown", handleKeydown);
-    input.removeEventListener("input", handleInput);
-  });
-  row.querySelectorAll(".column").forEach((column) => {
-    column.querySelectorAll("button").forEach((color) => {
-      color.removeEventListener("click", handleClickColor);
-    });
+    input.addEventListener("mousedown", handlePointer);
+    input.addEventListener("click", handleClickLetter);
   });
 }
 
@@ -162,7 +173,6 @@ function handleClickMinus() {
   if (getNumRows() === 1) {
     return;
   }
-  removeRowListeners();
   getLastRow().remove();
   if (getNumRows() === 1) {
     buttonMinus.classList.remove("minus");
@@ -200,9 +210,12 @@ function handleClickCopy() {
   )
     .map((input) => input.value)
     .join("");
-  if (aiSuggestion.length !== 5) {
-    return;
-  }
+  if (aiSuggestion.length === 5) addGuess(aiSuggestion);
+}
+
+/** Put a word in as the next guess. The keyboard stays away: its colors come next. */
+function addGuess(word) {
+  showAll = false;
   const lastRowWord = Array.from(getLastRow().querySelectorAll("input"))
     .map((input) => input.value)
     .join("");
@@ -214,9 +227,20 @@ function handleClickCopy() {
   getLastRow()
     .querySelectorAll("input")
     .forEach((input, index) => {
-      input.value = aiSuggestion[index];
+      input.value = word[index];
     });
+  document.activeElement.blur();
   checkBoard();
+}
+
+/** Empty the last guess to type it again. */
+function handleClickRetype() {
+  getLastRow().querySelectorAll("input").forEach((input) => {
+    input.value = "";
+    input.className = "";
+  });
+  checkBoard();
+  getLastRow().querySelector("input").focus();
 }
 
 /* ---------- saving: the guesses and their colors ---------- */
@@ -274,6 +298,15 @@ buttonMinus.addEventListener("click", handleClickMinus);
 buttonPlus.addEventListener("click", handleClickPlus);
 buttonCopy.addEventListener("click", handleClickCopy);
 buttonClear.addEventListener("click", handleClickClear);
+buttonRetype.addEventListener("click", handleClickRetype);
+document.getElementById("left-words").addEventListener("click", (event) => {
+  const word = event.target.closest("button");
+  if (word) addGuess(word.textContent);
+});
+document.getElementById("left-more").addEventListener("click", () => {
+  showAll = !showAll;
+  checkBoard();
+});
 
 addRowListeners();
 showRows(normalize(Playset.store.read(STORAGE_KEY))); // a broken save starts fresh

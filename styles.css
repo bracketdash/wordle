@@ -19,8 +19,6 @@
 }
 
 .word,
-.controls,
-.column,
 .minus-plus,
 .ai-suggestion {
   display: flex;
@@ -28,8 +26,7 @@
   justify-content: center;
 }
 
-.word,
-.controls {
+.word {
   gap: 8px;
 }
 
@@ -75,50 +72,17 @@
   font-weight: 400;
 }
 
+.row:not(.ai) > .word > input:not(:placeholder-shown) { cursor: pointer; }
+
+/* The ring sits outside the tile, so a letter keeps showing its color. */
 .word > input:focus,
 .word > input:focus-visible {
-  background: var(--ps-surface);
   border-color: var(--ps-accent);
   box-shadow: var(--ps-ring);
-  color: var(--ps-ink);
   outline: none;
 }
 
-/* Under each tile: tap the color the game showed. */
-.controls {
-  margin-top: 6px;
-}
-
-.column {
-  gap: 3px;
-  width: 60px;
-}
-
-.column > button {
-  border-radius: 4px;
-  cursor: pointer;
-  flex: 1;
-  height: 18px;
-  transition: filter var(--ps-ease);
-}
-
-.column > button:hover {
-  filter: brightness(1.12);
-}
-
-.column > button.green {
-  background: var(--ps-success);
-}
-
-.column > button.yellow {
-  background: var(--ps-warning);
-}
-
-.column > button.gray {
-  background: var(--ps-muted);
-}
-
-/* Add or remove a guess, centered, with Clear off to the right. */
+/* Add or remove a guess, centered, with Retype off to the left and Clear to the right. */
 .minus-plus {
   align-items: center;
   display: grid;
@@ -131,10 +95,8 @@
   grid-column: 2;
 }
 
-.minus-plus > .clear {
-  justify-self: end;
-  min-height: 0;
-}
+.minus-plus > .clear { justify-self: end; }
+.minus-plus > .retype { justify-self: start; }
 
 .minus-plus > .button {
   align-items: center;
@@ -194,7 +156,8 @@
   padding-top: var(--ps-space-4);
 }
 
-.ai-suggestion > h2 {
+.ai-suggestion > h2,
+.left > h2 {
   color: var(--ps-muted);
   font-size: var(--ps-text-xs);
   font-weight: var(--ps-weight-bold);
@@ -214,7 +177,7 @@
   display: flex;
   font-size: var(--ps-text-sm);
   font-weight: var(--ps-weight-medium);
-  height: 28px;
+  height: 34px;
   min-height: 0;
   padding: 0 10px;
   user-select: none;
@@ -256,6 +219,27 @@
 .message.hidden {
   display: none;
 }
+
+/* The words that still fit. */
+.left { margin-top: var(--ps-space-6); }
+.left > .ps-hint { margin: var(--ps-space-1) 0 var(--ps-space-3); }
+
+.left-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  max-height: 330px;
+  overflow-y: auto;
+}
+
+.left-words > .ps-chip {
+  font-variant-ligatures: none;
+  height: 36px;
+  letter-spacing: 0.06em;
+}
+
+#left-more { margin-top: var(--ps-space-3); }
 
 /* Larger screens: the suggestion sits beside the guesses, so it needs no rule above it. */
 @media (min-width: 960px) {
