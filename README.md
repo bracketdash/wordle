@@ -8,7 +8,7 @@ Suggests the best next guess in Wordle from the guesses you've made and the colo
 4. **Best next guess** shows the word to try next. **Add to guesses** puts it in a new row, ready for its colors. Under it is how many likely answers still fit, with the best ones to pick from instead.
 5. **+** adds a row for another guess (keeping the green letters in place), and **−** removes the last one. **Retype** empties the last one to type it again. **Clear** starts a new puzzle.
 
-Before any guess it suggests CRATE. If no word fits the colors, it says so: a color or letter above is probably off. The guesses and their colors are saved in your browser.
+Before any guess it suggests CRATE. If no word fits the colors, it says so: a color or letter above is probably off, or it's a rude word, which it won't suggest. The guesses and their colors are saved in your browser.
 
 The keyboard moves around the guesses as you'd expect: the arrow keys and Tab move between letters and rows, Enter or → at the end of the last row starts a new one, Backspace and Delete clear letters, and Backspace on an empty last row removes it. Shift+Tab on the very first letter leaves the guesses.
 

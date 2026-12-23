@@ -1,7 +1,7 @@
 // Every five-letter word Wordle accepts as a guess (wordle.js), and how common each one is
 // (its place in AnnaGram's list of most used words), both loaded before this file. Wordle's
 // answers are everyday words, so a common word is a likelier answer than a rare one.
-// The rude ones are never the answer, so they're never suggested. (A browser may hold an
+// The rude ones are left out, so they're never suggested, though a couple are answers. (A browser may hold an
 // AnnaGram from before isRude.)
 const isRude = AnnaGram.isRude || (() => false);
 const words = AnnaGram.list("wordle").filter((word) => !isRude(word));

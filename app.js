@@ -27,11 +27,11 @@ function showWordsLeft(found) {
   left.hidden = !found || !found.words.length;
   if (left.hidden) return;
   const n = found.words.length, rare = found.fits - n;
-  const what = found.known ? "likely answer" : "word";
+  const what = found.known ? "likely answer" : rare ? "common word" : "word", rarer = rare === 1 ? "1 rarer word fits" : `${rare} rarer words fit`;
   document.getElementById("left-count").textContent = n === 1 ? `Only one ${what} fits` : `${n} ${what}s fit`;
   document.getElementById("left-hint").textContent = [
     n > 1 ? "Best guesses first. Tap one to add it to your guesses." : "",
-    !found.known ? "None are in the original game's answers, so check the colors." : rare ? `${rare === 1 ? "1 rarer word fits" : `${rare} rarer words fit`} too, but Wordle isn't likely to pick ${rare === 1 ? "it" : "them"}.` : "",
+    !found.known ? `${rare ? `${rarer} too. ` : ""}None are in the original game's answers, so check the colors.` : rare ? `${rarer} too, but Wordle isn't likely to pick ${rare === 1 ? "it" : "them"}.` : "",
   ].filter(Boolean).join(" ");
   const list = showAll ? found.words : found.words.slice(0, TOP_WORDS);
   document.getElementById("left-words").innerHTML = n === 1 ? "" : list.map((word) => `<button type="button" class="ps-chip">${word.toUpperCase()}</button>`).join("");
