@@ -245,3 +245,13 @@
 @media (min-width: 960px) {
   .ps-pane > .ai-suggestion { border-top: 0; padding-top: 0; }
 }
+
+/* ---------- staying put ---------- */
+
+/* Side by side, the row buttons sit above the guesses, so + and - stay under the mouse as rows come and go. */
+@media (min-width: 960px) {
+  .ps-panes > .ps-pane:first-child { display: flex; flex-direction: column; }
+  .ps-pane > .lead { order: -2; }
+  .ps-pane > .minus-plus { margin-top: 0; order: -1; }
+  .lead + .row { margin-top: var(--ps-space-4); }
+}
